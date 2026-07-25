@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence, Variants } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import { Building2, Menu, X } from 'lucide-react';
 import { Button } from '../ui/Button';
 
-// --- Animation Variants with explicit Types ---
+// --- Animation Variants ---
 const navContainerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
