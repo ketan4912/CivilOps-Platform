@@ -4,12 +4,12 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID
+  apiKey: "AIzaSyBAYDQmYy1SB0__ciOvQGnZJqqZicUdRpM",
+  authDomain: "civil-engineer-project.firebaseapp.com",
+  projectId: "civil-engineer-project",
+  storageBucket: "civil-engineer-project.firebasestorage.app",
+  messagingSenderId: "968646451391",
+  appId: "1:968646451391:web:9f2b7900958f4f89bca60a"
 };
 
 const app = initializeApp(firebaseConfig);
