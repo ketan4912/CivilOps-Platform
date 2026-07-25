@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CheckCircle2, ArrowRight, PenTool, Layers, ShieldCheck, Cpu, Compass, Building } from 'lucide-react';
+import { CheckCircle2, ArrowRight, PenTool, Layers, ShieldCheck, Cpu, Compass } from 'lucide-react';
 import { PageWrapper } from '../../components/layout/PageWrapper';
 import { Button } from '../../components/ui/Button';
 import { Link } from 'react-router-dom';
@@ -45,7 +45,6 @@ export default function Services() {
       <section className="min-h-screen pt-32 pb-24 bg-slate-950 text-white">
         <div className="container mx-auto px-6">
           
-          {/* Header */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -60,7 +59,6 @@ export default function Services() {
             </p>
           </motion.div>
 
-          {/* Detailed Service Cards */}
           <div className="space-y-12">
             {servicesList.map((service, index) => (
               <motion.div
@@ -71,12 +69,10 @@ export default function Services() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-12 hover:border-amber-500/50 transition-all duration-300 relative overflow-hidden group"
               >
-                {/* Background Glow on Hover */}
                 <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-amber-500/10 transition-colors duration-500" />
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
                   
-                  {/* Left Column: Icon & Titles */}
                   <div className="lg:col-span-5">
                     <div className="w-16 h-16 bg-amber-500/10 border border-amber-500/20 rounded-2xl flex items-center justify-center mb-6">
                       <service.icon className="h-8 w-8 text-amber-400" />
@@ -86,7 +82,6 @@ export default function Services() {
                     <p className="text-slate-400 leading-relaxed">{service.description}</p>
                   </div>
 
-                  {/* Right Column: Features Checklist */}
                   <div className="lg:col-span-7 bg-slate-950/60 border border-slate-800/80 rounded-2xl p-6 md:p-8">
                     <h3 className="text-sm font-semibold tracking-wider text-slate-300 uppercase mb-6 flex items-center gap-2">
                       <Compass className="w-4 h-4 text-amber-400" /> Core Capabilities
@@ -119,4 +114,3 @@ export default function Services() {
     </PageWrapper>
   );
 }
-

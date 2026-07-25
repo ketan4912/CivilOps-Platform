@@ -68,7 +68,6 @@ export default function Portfolio() {
       <section className="min-h-screen pt-32 pb-24 bg-slate-950 text-white">
         <div className="container mx-auto px-6">
           
-          {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -83,7 +82,6 @@ export default function Portfolio() {
             </p>
           </motion.div>
 
-          {/* Filter Buttons */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -112,7 +110,6 @@ export default function Portfolio() {
             ))}
           </motion.div>
 
-          {/* Animated Project Grid */}
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (

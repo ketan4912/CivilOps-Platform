@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { Building2, Menu, X } from 'lucide-react';
 import { Button } from '../ui/Button';
 
-const navContainerVariants = {
+// --- Animation Variants with explicit Types ---
+const navContainerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -12,12 +13,12 @@ const navContainerVariants = {
   }
 };
 
-const navItemVariants = {
+const navItemVariants: Variants = {
   hidden: { opacity: 0, y: -15 },
   visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 20 } }
 };
 
-const mobileMenuVariants = {
+const mobileMenuVariants: Variants = {
   closed: { opacity: 0, height: 0, transition: { duration: 0.3, ease: 'easeInOut', when: 'afterChildren' } },
   open: { 
     opacity: 1, 
@@ -26,7 +27,7 @@ const mobileMenuVariants = {
   }
 };
 
-const mobileItemVariants = {
+const mobileItemVariants: Variants = {
   closed: { opacity: 0, x: -20 },
   open: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } }
 };
