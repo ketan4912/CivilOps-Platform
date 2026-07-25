@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Building2, HardHat, Ruler, PenTool, Layers, ShieldCheck } from 'lucide-react';import { PageWrapper } from '../../components/layout/PageWrapper';
+import { ArrowRight, Building2, HardHat, Ruler, PenTool, Layers, ShieldCheck } from 'lucide-react';
+import { PageWrapper } from '../../components/layout/PageWrapper';
 import { Button } from '../../components/ui/Button';
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo.jpg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0, 0, 0.58, 1] as const } }
 };
 
 const staggerContainer = {
@@ -24,7 +25,6 @@ export default function Home() {
       <section className="relative h-screen flex items-center pt-20 overflow-hidden bg-slate-950 text-white">
         {/* Background Overlay */}
         <div className="absolute inset-0 z-0 bg-slate-950">
-          {/* Pushes the image container to the right side on larger screens */}
           <div className="absolute inset-0 md:left-1/4 lg:left-1/3">
             <img 
               src={logo} 
@@ -32,7 +32,6 @@ export default function Home() {
               className="w-full h-full object-cover object-right opacity-35" 
             />
           </div>
-          {/* Gradient blends the left edge of the image perfectly into the dark background */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/95 to-slate-900/10" />
         </div>
 
@@ -97,9 +96,9 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
       {/* Animated Expertise / Services Section */}
       <section className="py-32 relative bg-slate-950 flex flex-col items-center justify-center overflow-hidden">
-        {/* Subtle Background Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-sky-600/10 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">
@@ -148,7 +147,6 @@ export default function Home() {
                 whileHover={{ y: -10 }}
                 className="group relative h-80 rounded-3xl bg-slate-900 border border-slate-800 overflow-hidden cursor-pointer"
               >
-                {/* Hover Glow Effect */}
                 <div className="absolute inset-0 bg-gradient-to-b from-sky-500/0 via-sky-500/0 to-sky-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
@@ -194,6 +192,5 @@ export default function Home() {
         </div>
       </section>
     </PageWrapper>
-    
   );
 }

@@ -1,22 +1,24 @@
-import { ButtonHTMLAttributes, forwardRef } from 'react';
-import { motion } from 'framer-motion';
+import { forwardRef } from 'react';
+import type { ReactNode } from 'react';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
+  children?: ReactNode;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', isLoading, children, disabled, ...props }, ref) => {
     
     const variants = {
-      primary: 'bg-brand-600 text-white hover:bg-brand-700 shadow-md shadow-brand-500/20',
-      secondary: 'bg-dark-900 text-white hover:bg-dark-800 dark:bg-white dark:text-dark-900 dark:hover:bg-gray-100',
-      outline: 'border-2 border-brand-600 text-brand-600 hover:bg-brand-50 dark:border-brand-500 dark:text-brand-500',
-      ghost: 'hover:bg-gray-100 text-gray-700 dark:text-gray-300 dark:hover:bg-dark-800',
+      primary: 'bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-md shadow-amber-500/20',
+      secondary: 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-gray-100',
+      outline: 'border-2 border-amber-500 text-amber-500 hover:bg-amber-50 dark:border-amber-400 dark:text-amber-400',
+      ghost: 'hover:bg-gray-100 text-gray-700 dark:text-gray-300 dark:hover:bg-slate-800',
     };
 
     const sizes = {
@@ -31,7 +33,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={isLoading || disabled}
         className={cn(
-          'relative flex items-center justify-center rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed',
+          'relative flex items-center justify-center rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed',
           variants[variant],
           sizes[size],
           className
@@ -44,4 +46,5 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     );
   }
 );
+
 Button.displayName = 'Button';
