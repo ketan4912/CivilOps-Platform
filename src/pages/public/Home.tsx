@@ -156,12 +156,13 @@ export default function Home() {
                     <service.icon className="h-8 w-8 text-sky-400 group-hover:text-white transition-colors duration-500" />
                   </motion.div>
                   
-                  <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <h3 className="text-2xl font-bold text-white mb-3">{service.title}</h3>
-                    <p className="text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 leading-relaxed">
-                      {service.desc}
-                    </p>
-                  </div>
+                  {/* Added md: prefixes to keep text visible on mobile but animated on desktop */}
+<div className="transform translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-transform duration-500">
+  <h3 className="text-2xl font-bold text-white mb-3">{service.title}</h3>
+  <p className="text-slate-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-100 leading-relaxed">
+    {service.desc}
+  </p>
+</div>
                 </div>
               </motion.div>
             ))}

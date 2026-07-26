@@ -144,16 +144,18 @@ export default function Portfolio() {
                       </motion.div>
                     </div>
 
-                    <div className="transform translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
-                      <h3 className="text-2xl font-bold text-white mb-2">{project.title}</h3>
-                      <div className="flex items-center text-amber-400 mb-3 text-sm">
-                        <MapPin className="w-4 h-4 mr-1" />
-                        {project.location}
-                      </div>
-                      <p className="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 line-clamp-3">
-                        {project.desc}
-                      </p>
-                    </div>
+                    {/* Notice we changed translate-y-8 to md:translate-y-8 and added md:group-hover */}
+<div className="transform translate-y-0 md:translate-y-8 md:group-hover:translate-y-0 transition-transform duration-500">
+  <h3 className="text-2xl font-bold text-white mb-2">{project.title}</h3>
+  <div className="flex items-center text-amber-400 mb-3 text-sm">
+    <MapPin className="w-4 h-4 mr-1" />
+    {project.location}
+  </div>
+  {/* Notice we added opacity-100 by default, and moved opacity-0 to md:opacity-0 */}
+  <p className="text-slate-300 text-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-100 line-clamp-3">
+    {project.desc}
+  </p>
+</div>
                   </div>
                 </motion.div>
               ))}
