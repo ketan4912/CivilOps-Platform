@@ -192,6 +192,29 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      <section className="py-20 bg-slate-900 border-t border-slate-800 text-center">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
+              Have a Project in Mind?
+            </h2>
+            <p className="text-slate-400 mb-8 text-lg">
+              Get in touch with our engineering team today to discuss your vision, get estimates, or request a consultation.
+            </p>
+            <Link to="/contact">
+              <Button size="lg" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-lg shadow-amber-500/10">
+                Contact Us Now <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
     </PageWrapper>
   );
 }
