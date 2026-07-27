@@ -124,13 +124,7 @@ export function Navbar() {
           transition={{ delay: 0.6, duration: 0.3 }}
           className="flex items-center gap-4"
         >
-          <Link to="/login" className="hidden md:block">
-            <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
-              <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-full px-6 shadow-md shadow-amber-500/20 transition-all">
-                Client Login
-              </Button>
-            </motion.div>
-          </Link>
+          
 
           <motion.button 
             whileHover={{ scale: 1.1 }}
